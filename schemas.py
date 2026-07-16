@@ -1,0 +1,52 @@
+from typing import List, Optional
+from pydantic import BaseModel, ConfigDict
+
+# Package
+class PackageResponse(BaseModel):
+    id: int
+    package_code: str
+    weight: float
+    warehouse_id: int
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class PackageUpdate(BaseModel):
+    package_code: Optional[str] = None
+    weight: Optional[float] = None
+    warehouse_id: Optional[int] = None
+
+
+
+# Warehouse
+class WarehouseCreate(BaseModel):
+    warehouse_name: str
+    location: str
+
+
+class WarehouseResponse(BaseModel):
+    id: int
+    warehouse_name: str
+    location: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class WarehouseDetailResponse(BaseModel):
+    id: int
+    warehouse_name: str
+    location: str
+    packages: List[PackageResponse] = []
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+
+# Waybill
+class WaybillResponse(BaseModel):
+    id: int
+    tracking_number: str
+    shipping_status: str
+    package_id: int
+
+    model_config = ConfigDict(from_attributes=True)
